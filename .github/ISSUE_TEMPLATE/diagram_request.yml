@@ -1,0 +1,22 @@
+name: Diagram request
+description: Suggest a new diagram for the collection
+labels: [diagram request]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept
+      description: What should the diagram show?
+      placeholder: e.g. Batch normalisation, U-Net, Mixture of Experts
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: A paper, textbook or existing figure the diagram should follow, if any.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything else, such as the notation to use or what the diagram should emphasise.
