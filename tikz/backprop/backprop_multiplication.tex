@@ -8,7 +8,7 @@
 
 \begin{tikzpicture}[
     >=LaTeX, % Use default LaTeX arrows
-    % Styles 
+    % Styles
     node/.style={ % Input or output node
         circle,
         minimum width=2.25em,
@@ -39,7 +39,7 @@
     % Backpropagation arrows with partial derivatives
     \draw[backprop, bend right] (t) to node[midway, above] {$\bar{\mathbf{t}}_1 = \bar{\mathbf{t}} \mathbf{t}_2^\top$} (t1);
     \draw[backprop, bend left] (t) to node[midway, below] {$\bar{\mathbf{t}}_2 = \mathbf{t}_1^\top \bar{\mathbf{t}}$} (t2);
-    \draw[backprop, latex-] (t.east) +(0cm,-0.1cm) -- +(2.5cm,-0.1cm) node[midway, below] {$\bar{t}$};
+    \draw[backprop, latex-] (t.east) +(0cm,-0.1cm) -- +(2.5cm,-0.1cm) node[midway, below] {$\bar{\mathbf{t}}$};
 \end{tikzpicture}
 
 \end{document}

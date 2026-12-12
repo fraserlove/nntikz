@@ -8,7 +8,7 @@
 
 \begin{tikzpicture}[
     >=LaTeX, % Use default LaTeX arrows
-    % Styles 
+    % Styles
     cell/.style={ % RNN cell
         rectangle,
         rounded corners=2mm,
@@ -16,7 +16,7 @@
         minimum width=2.5em,
         draw,
         thick
-    }, 
+    },
     cellc/.style={ % RNN cells in a chain
         cell,
         on chain,
@@ -50,7 +50,7 @@
 
     % RNN
     \begin{scope}[start chain=going right, nodes=cellc, arrow, local bounding box=chain]
-        \path[shift={(-9em, 1em)}] 
+        \path[shift={(-9em, 1em)}]
             node (h1) {$\mathbf{h}_1$}
             node[] (h2) {$\mathbf{h}_2$}
             node[xshift=2em] (hT) {$\mathbf{h}_{T}$};
@@ -92,7 +92,7 @@
     \draw[backprop, bend left=20] (LT) to (yT);
     \draw[backprop, bend left=20] (yT) to (hT);
     \draw[backprop, bend left=20] (hT) to (xT);
-    
+
     \draw[backprop, bend left=20] (hT) to (h2);
     \draw[backprop, bend left=20] (h2) to (h1);
 
@@ -104,7 +104,7 @@
     % W_{hh} labels
     \node[above right=0.2em and 0.1em of h1.east, scale=0.8] {$\mathbf{W}_{hh}$};
     \node[above right=0.2em and 1em of h2.east, scale=0.8] {$\mathbf{W}_{hh}$};
-    
+
     % W_{hy} labels
     \node[above left=0.1em and 0.1em of h1.north, scale=0.8] {$\mathbf{W}_{hy}$};
     \node[above left=0.1em and 0.1em of h2.north, scale=0.8] {$\mathbf{W}_{hy}$};

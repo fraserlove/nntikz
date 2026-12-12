@@ -8,15 +8,15 @@
 
 \begin{tikzpicture}[
     >=LaTeX, % Use default LaTeX arrows
-    % Styles 
+    % Styles
     cell/.style={ % RNN cell
-        rectangle, 
-        rounded corners=5mm, 
+        rectangle,
+        rounded corners=5mm,
         draw,
         very thick,
         minimum height=4cm,
         minimum width=6cm
-    }, 
+    },
     cellc/.style={ % RNN cells in a chain
         cell,
         on chain,
@@ -64,7 +64,7 @@
         gray
     }
 ]
-  
+
     % GRU cell
     \node [cell] at (0,0){};
 

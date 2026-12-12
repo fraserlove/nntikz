@@ -49,7 +49,7 @@
           #1
         }
     },
-    sin wave/.style={do path picture={    
+    sin wave/.style={do path picture={
         \draw [line cap=round] (-3/4,0)
         sin (-3/8,1/2) cos (0,0) sin (3/8,-1/2) cos (3/4,0);
         }
@@ -99,7 +99,6 @@
     \node[] at ($(oemb.east) + (1.4,0)$) {(shifted right)};
     \node[] at ($(pe2.east) + (0.3,0)$) {$\mathbf{P}$};
 
-    \draw[arrow] (oemb) -- (sum2);
     \draw[arrow] (softmax) -- (probs);
 
     \node[anchor=west] at ($(decoder.east) + (0.2,0)$) {$N\times$};

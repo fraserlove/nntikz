@@ -18,10 +18,10 @@
   pics/shadowed node/.default=\pgfkeysvalueof{/tikz/shadowed node list},
   shadowed node/.pic={
     \foreach[expand list] \elem in {#1} {
-      \scoped[transparency group, shadowed node calculation={\elem}] 
+      \scoped[transparency group, shadowed node calculation={\elem}]
         \node[style/.expand once=\tikzpictextoptions, phantom node,
               xshift={\elem*\pgfkeysvalueof{/tikz/shadowed node xshift}},
-              yshift={\elem*\pgfkeysvalueof{/tikz/shadowed node yshift}}] 
+              yshift={\elem*\pgfkeysvalueof{/tikz/shadowed node yshift}}]
               (-\elem) {\tikzpictext};
     }
     \node[alias=-0, style/.expand once=\tikzpictextoptions] () {\tikzpictext};
@@ -44,7 +44,7 @@
     thick,
     x=2cm,
     node distance=1.75em,
-    % Styles 
+    % Styles
     cell/.style={
         rectangle,
         fill=white!10,

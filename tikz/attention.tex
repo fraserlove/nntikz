@@ -8,7 +8,7 @@
 
 \begin{tikzpicture}[
     >=LaTeX, % Use default LaTeX arrows
-    % Styles 
+    % Styles
     cell/.style={ % RNN cell
         rectangle,
         rounded corners=2mm,
@@ -16,7 +16,7 @@
         minimum width=2.5em,
         draw,
         thick
-    }, 
+    },
     cellc/.style={ % RNN cells in a chain
         cell,
         on chain,
@@ -44,26 +44,26 @@
 
     % Forwards encoder RNN
     \begin{scope}[start chain=going right, nodes=cellc, arrow, local bounding box=chain]
-        \path[shift={(-4em, 1em)}] 
+        \path[shift={(-4em, 1em)}]
             node (hb1) {$\overrightarrow{\mathbf{h}}_1$}
-            node[] (hb2) {$\overrightarrow{\mathbf{h}}_2$} 
-            node[] (hb3) {$\overrightarrow{\mathbf{h}}_3$} 
+            node[] (hb2) {$\overrightarrow{\mathbf{h}}_2$}
+            node[] (hb3) {$\overrightarrow{\mathbf{h}}_3$}
             node[xshift=2em] (hbT) {$\overrightarrow{\mathbf{h}}_{T}$};
     \end{scope}
 
     % Backwards encoder RNN
     \begin{scope}[start chain=going right, nodes=cellc, arrow, latex-, local bounding box=chain]
-        \path[shift={(-4em, -2em)}] 
-            node (h1) {$\overleftarrow{\mathbf{h}}_1$} 
-            node[] (h2) {$\overleftarrow{\mathbf{h}}_2$} 
-            node[] (h3) {$\overleftarrow{\mathbf{h}}_3$} 
+        \path[shift={(-4em, -2em)}]
+            node (h1) {$\overleftarrow{\mathbf{h}}_1$}
+            node[] (h2) {$\overleftarrow{\mathbf{h}}_2$}
+            node[] (h3) {$\overleftarrow{\mathbf{h}}_3$}
             node[xshift=2em] (hT) {$\overleftarrow{\mathbf{h}}_{T}$};
     \end{scope}
 
     % Decoder RNN
     \begin{scope}[start chain=going right, nodes=cellc, arrow, local bounding box=chain]
-        \path[shift={(2em, 12em)}] 
-            node[] (h't-1) {$\mathbf{h}'_{t-1}$} 
+        \path[shift={(2em, 12em)}]
+            node[] (h't-1) {$\mathbf{h}'_{t-1}$}
             node[] (h't) {$\mathbf{h}'_{t}$};
     \end{scope}
 
@@ -110,7 +110,7 @@
         node[above, input, minimum width=3em] {$\hat{\mathbf{y}}_t$};
     \draw[arrow] (h't-1.north) -- ++ (0,1.5em)
         node[above, input, minimum width=3em] {$\hat{\mathbf{y}}_{t-1}$};
-    
+
     % Continuation dots
     \path (x3) -- (xT) node[midway, scale=2] {\dots};
 

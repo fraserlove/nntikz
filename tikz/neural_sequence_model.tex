@@ -8,7 +8,7 @@
 
 \begin{tikzpicture}[
     >=LaTeX, % Use default LaTeX arrows
-    % Styles 
+    % Styles
     layer/.style={
         rectangle,
         fill=white!10,
@@ -42,8 +42,8 @@
 
     % Layers
     \node[layer, above=3em of $(x1)!0.5!(xT)$] (hidden) {$\tilde{\mathbf{X}} = [\mathbf{x}_{t-T}, \dots, \mathbf{x}_{t-1}]$};
-    \node[layer, above=1.5em of hidden] (ff) {$\tanh(\tilde{\mathbf{X}}\mathbf{W}_h + \mathbf{b}_h)$};
-    \node[layer, above=1.5em of ff] (linear) {softmax$(\mathbf{\mathbf{H}\mathbf{W}_o + \mathbf{b}_o} + \tilde{\mathbf{X}}\mathbf{U})$};
+    \node[layer, above=1.5em of hidden] (ff) {$\mathbf{H} = \tanh(\tilde{\mathbf{X}}\mathbf{W}_h + \mathbf{b}_h)$};
+    \node[layer, above=1.5em of ff] (linear) {softmax$(\mathbf{H}\mathbf{W}_o + \mathbf{b}_o + \tilde{\mathbf{X}}\mathbf{U})$};
 
     % Outputs
     \node[input, above=1.5em of linear] (output) {$\hat{\mathbf{y}}_t$};

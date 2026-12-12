@@ -8,15 +8,15 @@
 
 \begin{tikzpicture}[
     >=LaTeX, % Use default LaTeX arrows
-    % Styles 
+    % Styles
     cell/.style={ % RNN cell
-        rectangle, 
-        rounded corners=5mm, 
+        rectangle,
+        rounded corners=5mm,
         draw,
         very thick,
         minimum height=4cm,
         minimum width=6cm
-    }, 
+    },
     cellc/.style={ % RNN cells in a chain
         cell,
         on chain,
@@ -64,7 +64,7 @@
         gray
     }
 ]
-  
+
     % LSTM cell
     \node [cell] at (0,0){};
 
@@ -90,7 +90,7 @@
     % Arrows from input and previous hidden states h_{t-1} and c_{t-1}
     \draw [arrowc1, -] (x) -- (x |- ht-1) -| (tanhi);
     \draw [arrowc2, -] (ht-1) -| (sigo);
-    \draw [arrowc1, -] (ht-1 -| sigf)++(-0.5,0) -| (sigf); 
+    \draw [arrowc1, -] (ht-1 -| sigf)++(-0.5,0) -| (sigf);
     \draw [arrowc1, -] (ht-1 -| sigi)++(-0.5,0) -| (sigi);
     \draw [arrowc1, -] (ht-1 -| tanhi)++(-0.5,0) -| (tanhi);
     \draw [arrow] (ct-1) -- (mulf) -- (add) -- (ct);
