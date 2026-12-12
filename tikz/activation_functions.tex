@@ -1,0 +1,51 @@
+\documentclass{standalone}
+
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{groupplot}[
+        group style={
+            group size=4 by 1,
+            horizontal sep=1.25cm
+        },
+        width=4.6cm,
+        height=4.6cm,
+        axis lines=middle,
+        axis line style={-latex, thick},
+        xmin=-4.5, xmax=4.5,
+        ymin=-1.5, ymax=3.5,
+        xtick={-4,-2,2,4},
+        ytick={-1,1,2,3},
+        tick label style={font=\scriptsize},
+        tick style={thick},
+        grid=major,
+        grid style={gray!20},
+        domain=-4.5:4.5,
+        samples=101,
+        every axis plot/.append style={very thick}
+    ]
+        % Sigmoid: 1 / (1 + exp(-x))
+        \nextgroupplot[title={Sigmoid}]
+        \addplot[black] {1/(1 + exp(-x))};
+
+        % Hyperbolic tangent
+        \nextgroupplot[title={Tanh}]
+        \addplot[black] {tanh(x)};
+
+        % Rectified linear unit: max(0, x)
+        \nextgroupplot[title={ReLU}]
+        \addplot[black, samples=2, domain=-4.5:0] {0};
+        \addplot[black, samples=2, domain=0:3.5] {x};
+
+        % Gaussian error linear unit (tanh approximation of x * Phi(x))
+        \nextgroupplot[title={GELU}]
+        \addplot[black] {0.5*x*(1 + tanh(sqrt(2/pi)*(x + 0.044715*x^3)))};
+    \end{groupplot}
+\end{tikzpicture}
+
+\end{document}

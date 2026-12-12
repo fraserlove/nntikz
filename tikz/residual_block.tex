@@ -1,0 +1,78 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\usetikzlibrary{positioning, arrows.meta, calc, decorations.pathreplacing}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=LaTeX, % Use default LaTeX arrows
+    very thick,
+    % Styles
+    arrow/.style={
+        -latex,
+        very thick,
+        rounded corners=0.2cm
+    },
+    layer/.style={ % Network layer
+        rectangle,
+        fill=white,
+        rounded corners=1mm,
+        minimum height=1.6em,
+        text width=2.5cm,
+        align=center,
+        draw,
+        very thick
+    },
+    input/.style={ % Input or output node
+        circle,
+        minimum width=2.25em,
+        draw,
+        fill=gray!10,
+        thick
+    },
+    op/.style={ % Summation node
+        circle,
+        draw,
+        thick,
+        minimum size=1.5em,
+        inner sep=0pt
+    },
+    brace/.style={
+        decorate,
+        decoration={brace, amplitude=6pt},
+        thick
+    }
+]
+
+    % Main branch
+    \node[input] (x) at (0,0) {$\mathbf{x}$};
+    \coordinate[above=1.5em of x] (split);
+    \node[layer, above=1.5em of split] (w1) {Weight Layer};
+    \node[layer, above=1.5em of w1] (relu1) {ReLU};
+    \node[layer, above=1.5em of relu1] (w2) {Weight Layer};
+    \node[op, above=1.5em of w2] (add) {$\mathbf{+}$};
+    \node[layer, above=1.5em of add] (relu2) {ReLU};
+    \node[input, above=1.5em of relu2, minimum width=2.6em] (y) {$\mathbf{y}$};
+
+    \draw[arrow] (x) -- (w1);
+    \draw[arrow] (w1) -- (relu1);
+    \draw[arrow] (relu1) -- (w2);
+    \draw[arrow] (w2) -- (add);
+    \draw[arrow] (add) -- node[right, xshift=0.2em] {$\mathcal{F}(\mathbf{x}) + \mathbf{x}$} (relu2);
+    \draw[arrow] (relu2) -- (y);
+
+    % Identity shortcut connection
+    \draw[arrow] (split) -| ($(w1.east) + (1em,0)$) |- (add.east)
+        node[pos=0.25, right, align=left] {$\mathbf{x}$\\[-0.2em] \small identity};
+    \fill (split) circle (0.1em);
+
+    % Residual function F(x)
+    \draw[brace] ($(w1.south west) + (-0.6em,0)$) -- ($(w2.north west) + (-0.6em,0)$)
+        node[midway, left, xshift=-0.6em] {$\mathcal{F}(\mathbf{x})$};
+
+\end{tikzpicture}
+
+\end{document}

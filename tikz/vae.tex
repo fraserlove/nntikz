@@ -1,0 +1,100 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=LaTeX, % Use default LaTeX arrows
+    very thick,
+    % Styles
+    arrow/.style={
+        -latex,
+        very thick,
+        rounded corners=0.2cm
+    },
+    input/.style={ % Input or output node
+        circle,
+        minimum width=2.25em,
+        draw,
+        fill=gray!10,
+        thick
+    },
+    network/.style={ % Encoder or decoder network
+        fill=gray!10,
+        draw,
+        very thick,
+        rounded corners=0.5mm
+    },
+    layer/.style={ % Vector or operation
+        rectangle,
+        fill=white,
+        rounded corners=1mm,
+        minimum height=1.6em,
+        minimum width=2.5em,
+        draw,
+        very thick
+    },
+    op/.style={ % Pointwise operations
+        circle,
+        draw,
+        thick,
+        minimum size=1.5em,
+        inner sep=0pt
+    },
+    sample/.style={ % Stochastic node
+        layer,
+        fill=gray!40
+    }
+]
+
+    % Input
+    \node[input] (x) at (0,0) {$\mathbf{x}$};
+
+    % Encoder q(z|x)
+    \draw[network] (0.75,-1.25) -- (0.75,1.25) -- (3.35,0.9) -- (3.35,-0.9) -- cycle;
+    \node[align=center] (enc) at (2.05,0) {Encoder\\[0.1em] $q_\phi(\mathbf{z} \mid \mathbf{x})$};
+
+    % Mean and standard deviation
+    \node[layer] (mu) at (4.4,0.75) {$\boldsymbol{\mu}$};
+    \node[layer] (sigma) at (4.4,-0.75) {$\boldsymbol{\sigma}$};
+
+    % Reparameterisation trick: z = mu + sigma * eps
+    \node[op] (mul) at (5.6,-0.75) {$\odot$};
+    \node[layer] (eps) at (5.6,-1.95) {$\boldsymbol{\epsilon}$};
+    \node[right=0.2em of eps] (prior) {$\sim \mathcal{N}(\mathbf{0}, \mathbf{I})$};
+    \node[op] (add) at (6.8,0) {$+$};
+    \node[sample] (z) at (7.85,0) {$\mathbf{z}$};
+
+    % Decoder p(x|z)
+    \draw[network] (8.65,-0.9) -- (8.65,0.9) -- (11.25,1.25) -- (11.25,-1.25) -- cycle;
+    \node[align=center] (dec) at (9.95,0) {Decoder\\[0.1em] $p_\theta(\mathbf{x} \mid \mathbf{z})$};
+
+    % Output
+    \node[input] (xhat) at (12,0) {$\hat{\mathbf{x}}$};
+
+    % Arrows
+    \draw[arrow] (x) -- (0.75,0);
+    \draw[arrow] (3.35,0.75) -- (mu);
+    \draw[arrow] (3.35,-0.75) -- (sigma);
+    \draw[arrow] (mu) -| (add);
+    \draw[arrow] (sigma) -- (mul);
+    \draw[arrow] (eps) -- (mul);
+    \draw[arrow] (mul) -| (add);
+    \draw[arrow] (add) -- (z);
+    \draw[arrow] (z) -- (8.65,0);
+    \draw[arrow] (11.25,0) -- (xhat);
+
+    % Sampling box
+    \begin{scope}[on background layer]
+        \node[draw, dashed, thick, rounded corners=2mm, inner sep=0.6em,
+            fit=(mu) (sigma) (eps) (prior) (z)] (sampling) {};
+    \end{scope}
+    \node[above=0.1em of sampling] {$\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}$};
+
+\end{tikzpicture}
+
+\end{document}

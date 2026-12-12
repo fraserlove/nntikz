@@ -1,0 +1,97 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+
+\usetikzlibrary{positioning, fit, arrows.meta, calc, decorations.pathreplacing}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=LaTeX, % Use default LaTeX arrows
+    % Styles
+    node/.style={ % Neuron
+        circle,
+        minimum width=2.25em,
+        draw,
+        fill=gray!10,
+        thick
+    },
+    code/.style={ % Bottleneck (latent code) neuron
+        node,
+        fill=gray!40
+    },
+    cell/.style={ % Box around a layer
+        rectangle,
+        rounded corners=2mm,
+        draw,
+        dashed,
+        thick
+    },
+    arrow/.style={
+        -latex,
+        thick
+    },
+    brace/.style={
+        decorate,
+        decoration={brace, amplitude=6pt, mirror},
+        thick
+    }
+]
+
+    % Layer sizes are 5-3-2-3-5, nodes are spaced 1.1cm apart and centred vertically.
+    % Input layer
+    \foreach \i in {1,...,5}
+        \node[node] (in\i) at (0, {(3 - \i)*1.1}) {$x_\i$};
+
+    % Encoder hidden layer
+    \foreach \i in {1,...,3}
+        \node[node] (enc\i) at (2.25, {(2 - \i)*1.1}) {};
+
+    % Latent code (bottleneck)
+    \foreach \i in {1,...,2}
+        \node[code] (z\i) at (4.5, {(1.5 - \i)*1.1}) {$z_\i$};
+
+    % Decoder hidden layer
+    \foreach \i in {1,...,3}
+        \node[node] (dec\i) at (6.75, {(2 - \i)*1.1}) {};
+
+    % Output layer
+    \foreach \i in {1,...,5}
+        \node[node] (out\i) at (9, {(3 - \i)*1.1}) {$\hat{x}_\i$};
+
+    % Connections
+    \foreach \i in {1,...,5}
+        \foreach \j in {1,...,3}
+            \draw[arrow] (in\i) -- (enc\j);
+    \foreach \i in {1,...,3}
+        \foreach \j in {1,...,2}
+            \draw[arrow] (enc\i) -- (z\j);
+    \foreach \i in {1,...,2}
+        \foreach \j in {1,...,3}
+            \draw[arrow] (z\i) -- (dec\j);
+    \foreach \i in {1,...,3}
+        \foreach \j in {1,...,5}
+            \draw[arrow] (dec\i) -- (out\j);
+
+    % Boxes around each layer
+    \node[cell, fit=(in1) (in5)] (inbox) {};
+    \node[cell, fit=(enc1) (enc3)] (encbox) {};
+    \node[cell, fit=(z1) (z2)] (zbox) {};
+    \node[cell, fit=(dec1) (dec3)] (decbox) {};
+    \node[cell, fit=(out1) (out5)] (outbox) {};
+
+    % Layer labels
+    \node[above=0.1cm of inbox] {$\mathbf{x}$};
+    \node[above=0.1cm of zbox] {$\mathbf{z}$};
+    \node[above=0.1cm of outbox] {$\hat{\mathbf{x}}$};
+
+    % Encoder and decoder braces
+    \coordinate (bottom) at ($(inbox.south) + (0,-0.25)$);
+    \draw[brace] (inbox.west |- bottom) -- (zbox.center |- bottom)
+        node[midway, below=0.3cm] {Encoder $f_\phi$};
+    \draw[brace] (zbox.center |- bottom) -- (outbox.east |- bottom)
+        node[midway, below=0.3cm] {Decoder $g_\theta$};
+
+\end{tikzpicture}
+
+\end{document}
