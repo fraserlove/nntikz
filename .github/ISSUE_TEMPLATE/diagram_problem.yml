@@ -7,7 +7,7 @@ body:
     attributes:
       label: Diagram
       description: Which file has the problem?
-      placeholder: e.g. tikz/lstm.tex
+      placeholder: e.g. tikz/recurrent/lstm.tex
     validations:
       required: true
   - type: textarea

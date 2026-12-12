@@ -3,7 +3,7 @@
 #   make            build every PDF and PNG preview
 #   make pdf        build PDFs only            (tikz/foo.tex -> pdf/foo.pdf)
 #   make png        build PNG previews only    (pdf/foo.pdf  -> assets/foo.png)
-#   make pdf/lstm.pdf     build a single diagram
+#   make pdf/recurrent/lstm.pdf   build a single diagram
 #   make check      check every diagram has a PDF, a PNG and a README entry
 #   make clean      remove intermediate build files
 #   make distclean  also remove generated PDFs and PNGs
