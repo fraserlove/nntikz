@@ -41,9 +41,6 @@ Click **TeX** for the source or **PDF** for a vector version ready to drop into 
 
 <table>
   <tr>
-    <th colspan="3" align="left"><a href="tikz/feedforward"><code>tikz/feedforward/</code></a></th>
-  </tr>
-  <tr>
     <td align="center" valign="bottom"><img src="assets/feedforward/neuron.png" alt="Neuron" width="211"><br><b>Neuron</b><br><a href="tikz/feedforward/neuron.tex">TeX</a> · <a href="pdf/feedforward/neuron.pdf">PDF</a></td>
     <td align="center" valign="bottom"><img src="assets/feedforward/neural_network.png" alt="Neural Network" width="260"><br><b>Neural Network</b><br><a href="tikz/feedforward/neural_network.tex">TeX</a> · <a href="pdf/feedforward/neural_network.pdf">PDF</a></td>
     <td align="center" valign="bottom"><img src="assets/feedforward/dropout.png" alt="Dropout" width="260"><br><b>Dropout</b><br><a href="tikz/feedforward/dropout.tex">TeX</a> · <a href="pdf/feedforward/dropout.pdf">PDF</a></td>
@@ -53,14 +50,8 @@ Click **TeX** for the source or **PDF** for a vector version ready to drop into 
     <td align="center" valign="bottom" colspan="2"><img src="assets/feedforward/activation_functions.png" alt="Activation Functions" width="540"><br><b>Activation Functions</b><br><a href="tikz/feedforward/activation_functions.tex">TeX</a> · <a href="pdf/feedforward/activation_functions.pdf">PDF</a></td>
   </tr>
   <tr>
-    <th colspan="3" align="left"><a href="tikz/convolutional"><code>tikz/convolutional/</code></a></th>
-  </tr>
-  <tr>
     <td align="center" valign="bottom" colspan="2"><img src="assets/convolutional/convolution.png" alt="2D Convolution" width="412"><br><b>2D Convolution</b><br><a href="tikz/convolutional/convolution.tex">TeX</a> · <a href="pdf/convolutional/convolution.pdf">PDF</a></td>
     <td align="center" valign="bottom"><img src="assets/convolutional/max_pooling.png" alt="Max Pooling" width="260"><br><b>Max Pooling</b><br><a href="tikz/convolutional/max_pooling.tex">TeX</a> · <a href="pdf/convolutional/max_pooling.pdf">PDF</a></td>
-  </tr>
-  <tr>
-    <th colspan="3" align="left"><a href="tikz/recurrent"><code>tikz/recurrent/</code></a></th>
   </tr>
   <tr>
     <td align="center" valign="bottom"><img src="assets/recurrent/rnn.png" alt="Recurrent Neural Network (RNN)" width="260"><br><b>Recurrent Neural Network (RNN)</b><br><a href="tikz/recurrent/rnn.tex">TeX</a> · <a href="pdf/recurrent/rnn.pdf">PDF</a></td>
@@ -72,17 +63,11 @@ Click **TeX** for the source or **PDF** for a vector version ready to drop into 
     <td align="center" valign="bottom"><img src="assets/recurrent/gru.png" alt="Gated Recurrent Unit (GRU)" width="260"><br><b>Gated Recurrent Unit (GRU)</b><br><a href="tikz/recurrent/gru.tex">TeX</a> · <a href="pdf/recurrent/gru.pdf">PDF</a></td>
   </tr>
   <tr>
-    <th colspan="3" align="left"><a href="tikz/seq2seq"><code>tikz/seq2seq/</code></a></th>
-  </tr>
-  <tr>
     <td align="center" valign="bottom" colspan="2"><img src="assets/seq2seq/rnn_encoder_decoder_sutskever.png" alt="RNN Encoder–Decoder (Sutskever et al.)" width="418"><br><b>RNN Encoder–Decoder (Sutskever et al.)</b><br><a href="tikz/seq2seq/rnn_encoder_decoder_sutskever.tex">TeX</a> · <a href="pdf/seq2seq/rnn_encoder_decoder_sutskever.pdf">PDF</a></td>
     <td align="center" valign="bottom" rowspan="2"><img src="assets/seq2seq/attention.png" alt="Attention (Bahdanau et al.)" width="260"><br><b>Attention (Bahdanau et al.)</b><br><a href="tikz/seq2seq/attention.tex">TeX</a> · <a href="pdf/seq2seq/attention.pdf">PDF</a></td>
   </tr>
   <tr>
     <td align="center" valign="bottom" colspan="2"><img src="assets/seq2seq/rnn_encoder_decoder_cho.png" alt="RNN Encoder–Decoder (Cho et al.)" width="418"><br><b>RNN Encoder–Decoder (Cho et al.)</b><br><a href="tikz/seq2seq/rnn_encoder_decoder_cho.tex">TeX</a> · <a href="pdf/seq2seq/rnn_encoder_decoder_cho.pdf">PDF</a></td>
-  </tr>
-  <tr>
-    <th colspan="3" align="left"><a href="tikz/transformer"><code>tikz/transformer/</code></a></th>
   </tr>
   <tr>
     <td align="center" valign="bottom"><img src="assets/transformer/transformer.png" alt="Transformer" width="260"><br><b>Transformer</b><br><a href="tikz/transformer/transformer.tex">TeX</a> · <a href="pdf/transformer/transformer.pdf">PDF</a></td>
@@ -94,17 +79,11 @@ Click **TeX** for the source or **PDF** for a vector version ready to drop into 
     <td align="center" valign="bottom"><img src="assets/transformer/dot_product_attention.png" alt="Scaled Dot-Product Attention" width="172"><br><b>Scaled Dot-Product Attention</b><br><a href="tikz/transformer/dot_product_attention.tex">TeX</a> · <a href="pdf/transformer/dot_product_attention.pdf">PDF</a></td>
   </tr>
   <tr>
-    <th colspan="3" align="left"><a href="tikz/generative"><code>tikz/generative/</code></a></th>
-  </tr>
-  <tr>
     <td align="center" valign="bottom"><img src="assets/generative/autoencoder.png" alt="Autoencoder" width="260"><br><b>Autoencoder</b><br><a href="tikz/generative/autoencoder.tex">TeX</a> · <a href="pdf/generative/autoencoder.pdf">PDF</a></td>
     <td align="center" valign="bottom" colspan="2"><img src="assets/generative/gan.png" alt="Generative Adversarial Network (GAN)" width="410"><br><b>Generative Adversarial Network (GAN)</b><br><a href="tikz/generative/gan.tex">TeX</a> · <a href="pdf/generative/gan.pdf">PDF</a></td>
   </tr>
   <tr>
     <td align="center" valign="bottom" colspan="3"><img src="assets/generative/vae.png" alt="Variational Autoencoder (VAE)" width="454"><br><b>Variational Autoencoder (VAE)</b><br><a href="tikz/generative/vae.tex">TeX</a> · <a href="pdf/generative/vae.pdf">PDF</a></td>
-  </tr>
-  <tr>
-    <th colspan="3" align="left"><a href="tikz/backprop"><code>tikz/backprop/</code></a></th>
   </tr>
   <tr>
     <td align="center" valign="bottom" colspan="3"><img src="assets/backprop/comp_graph.png" alt="Computational Graph" width="506"><br><b>Computational Graph</b><br><a href="tikz/backprop/comp_graph.tex">TeX</a> · <a href="pdf/backprop/comp_graph.pdf">PDF</a></td>
@@ -147,13 +126,13 @@ Contributions of all sizes are welcome: new diagrams, fixes to existing ones, an
 
 #### Adding a diagram
 
-1. Create `tikz/<category>/<name>.tex` in the folder that fits best (see the [gallery](#gallery) for the categories), using lowercase with underscores (e.g. `tikz/feedforward/batch_norm.tex`). Add a new folder only if no existing category fits. The [template](#template) below is a good starting point.
+1. Create `tikz/<category>/<name>.tex` in the folder that fits best (see [`tikz/`](tikz) for the categories), using lowercase with underscores (e.g. `tikz/feedforward/batch_norm.tex`). Add a new folder only if no existing category fits. The [template](#template) below is a good starting point.
 2. Build the PDF and PNG preview:
    ```bash
    make pdf/<category>/<name>.pdf assets/<category>/<name>.png
    ```
 3. Look at the PNG preview carefully at full size: check for overlapping labels, arrows that stop short of or run into nodes, and that the maths is correct.
-4. Add the diagram to the [gallery](#gallery) in this README under its category.
+4. Add the diagram to the [gallery](#gallery) in this README, next to the other diagrams in its category.
 5. Run `make check` and commit the `.tex` source together with the generated `pdf/<category>/<name>.pdf` and `assets/<category>/<name>.png`.
 
 #### Style guide
