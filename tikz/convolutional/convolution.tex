@@ -1,0 +1,80 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=LaTeX, % Use default LaTeX arrows
+    % Styles
+    cell/.style={ % Grid cell
+        rectangle,
+        draw,
+        thick,
+        minimum size=\s cm,
+        inner sep=0pt
+    },
+    weight/.style={ % Kernel weight shown inside the receptive field
+        gray!80!black,
+        font=\scriptsize,
+        inner sep=1.5pt,
+        anchor=south east
+    },
+    highlight/.style={ % Receptive field and corresponding output
+        fill=gray!25
+    },
+    window/.style={ % Outline of the receptive field
+        draw,
+        very thick
+    }
+]
+    % Cell size. Cell (i, j) of a grid is centred at (j * s, -i * s) in that grid's scope.
+    \def\s{0.8}
+
+    % Input X (5 x 5) with the 3 x 3 receptive field of the first output highlighted
+    \begin{scope}
+        \fill[highlight] (0.5*\s, -0.5*\s) rectangle (3.5*\s, -3.5*\s);
+        \foreach \row [count=\i] in {{1,1,1,0,0},{0,1,1,1,0},{0,0,1,1,1},{0,0,1,1,0},{0,1,1,0,0}}
+            \foreach \v [count=\j] in \row
+                \node[cell] at (\j*\s, -\i*\s) {$\v$};
+        % Kernel weights applied to each input in the receptive field
+        \foreach \row [count=\i] in {{1,0,1},{0,1,0},{1,0,1}}
+            \foreach \v [count=\j] in \row
+                \node[weight] at (\j*\s + 0.5*\s, -\i*\s - 0.5*\s) {$\times\v$};
+        \draw[window] (0.5*\s, -0.5*\s) rectangle (3.5*\s, -3.5*\s);
+    \end{scope}
+
+    % Convolution operator
+    \node[scale=1.5] at (6.25*\s, -3*\s) {$\ast$};
+
+    % Kernel K (3 x 3), vertically centred on the input
+    \begin{scope}[shift={(6.5*\s, -\s)}]
+        \fill[highlight] (0.5*\s, -0.5*\s) rectangle (3.5*\s, -3.5*\s);
+        \foreach \row [count=\i] in {{1,0,1},{0,1,0},{1,0,1}}
+            \foreach \v [count=\j] in \row
+                \node[cell] at (\j*\s, -\i*\s) {$\v$};
+        \draw[window] (0.5*\s, -0.5*\s) rectangle (3.5*\s, -3.5*\s);
+    \end{scope}
+
+    % Equals
+    \node[scale=1.5] at (10.75*\s, -3*\s) {$=$};
+
+    % Output Y (3 x 3) with the first output highlighted
+    \begin{scope}[shift={(11*\s, -\s)}]
+        \fill[highlight] (0.5*\s, -0.5*\s) rectangle (1.5*\s, -1.5*\s);
+        \foreach \row [count=\i] in {{4,3,4},{2,4,3},{2,3,4}}
+            \foreach \v [count=\j] in \row
+                \node[cell] at (\j*\s, -\i*\s) {$\v$};
+        \draw[window] (0.5*\s, -0.5*\s) rectangle (1.5*\s, -1.5*\s);
+    \end{scope}
+
+    % Labels on a common baseline below the grids
+    \node[anchor=base] at (3*\s, -6.2*\s) {Input $\mathbf{X}$};
+    \node[anchor=base] at (8.5*\s, -6.2*\s) {Kernel $\mathbf{K}$};
+    \node[anchor=base] at (13*\s, -6.2*\s) {Output $\mathbf{Y} = \mathbf{X} \ast \mathbf{K}$};
+
+\end{tikzpicture}
+
+\end{document}

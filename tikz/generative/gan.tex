@@ -1,0 +1,77 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\usetikzlibrary{positioning, arrows.meta}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=LaTeX, % Use default LaTeX arrows
+    very thick,
+    % Styles
+    arrow/.style={
+        -latex,
+        very thick,
+        rounded corners=0.2cm
+    },
+    input/.style={ % Input or output node
+        circle,
+        minimum width=2.25em,
+        draw,
+        fill=gray!10,
+        thick
+    },
+    network/.style={ % Generator or discriminator network
+        fill=gray!10,
+        draw,
+        very thick,
+        rounded corners=0.5mm
+    },
+    layer/.style={ % Output
+        rectangle,
+        fill=white,
+        rounded corners=1mm,
+        minimum height=1.6em,
+        align=center,
+        draw,
+        very thick
+    },
+    sample/.style={ % Generated sample
+        input,
+        fill=gray!40
+    }
+]
+
+    % Noise
+    \node[input] (z) at (0,-1) {$\mathbf{z}$};
+    \node[below=0.2em of z] {$\mathbf{z} \sim p(\mathbf{z})$};
+
+    % Generator
+    \draw[network] (0.75,-1.6) -- (0.75,-0.4) -- (3.35,0.1) -- (3.35,-2.1) -- cycle;
+    \node[align=center] at (2.05,-1) {Generator\\[0.1em] $G_\theta$};
+
+    % Generated and real samples
+    \node[sample] (xfake) at (4.25,-1) {$\tilde{\mathbf{x}}$};
+    \node[below=0.2em of xfake] {$\tilde{\mathbf{x}} = G_\theta(\mathbf{z})$};
+    \node[input] (xreal) at (4.25,1) {$\mathbf{x}$};
+    \node[above=0.2em of xreal] {$\mathbf{x} \sim p_{\text{data}}(\mathbf{x})$};
+
+    % Discriminator
+    \draw[network] (5.25,-1.5) -- (5.25,1.5) -- (7.85,0.6) -- (7.85,-0.6) -- cycle;
+    \node[align=center] at (6.55,0) {Discriminator\\[0.1em] $D_\phi$};
+
+    % Output
+    \node[layer] (out) at (9.6,0) {Real or Fake?\\[0.1em] $D_\phi(\cdot) \in [0, 1]$};
+
+    % Arrows
+    \draw[arrow] (z) -- (0.75,-1);
+    \draw[arrow] (3.35,-1) -- (xfake);
+    \draw[arrow] (xfake) -- (5.25,-1);
+    \draw[arrow] (xreal) -- (5.25,1);
+    \draw[arrow] (7.85,0) -- (out);
+
+\end{tikzpicture}
+
+\end{document}

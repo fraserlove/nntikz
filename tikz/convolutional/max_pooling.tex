@@ -1,0 +1,65 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=LaTeX, % Use default LaTeX arrows
+    % Styles
+    cell/.style={ % Grid cell
+        rectangle,
+        draw,
+        thick,
+        minimum size=\s cm,
+        inner sep=0pt
+    },
+    window/.style={ % Outline of each pooling window
+        draw,
+        very thick
+    },
+    arrow/.style={
+        -latex,
+        very thick
+    }
+]
+    % Cell size. Cell (i, j) of a grid is centred at (j * s, -i * s) in that grid's scope.
+    \def\s{0.8}
+
+    % Input (4 x 4). Each 2 x 2 pooling window is shaded differently; the maximum is in bold.
+    \begin{scope}
+        \fill[gray!5]  (0.5*\s, -0.5*\s) rectangle (2.5*\s, -2.5*\s);
+        \fill[gray!20] (2.5*\s, -0.5*\s) rectangle (4.5*\s, -2.5*\s);
+        \fill[gray!35] (0.5*\s, -2.5*\s) rectangle (2.5*\s, -4.5*\s);
+        \fill[gray!50] (2.5*\s, -2.5*\s) rectangle (4.5*\s, -4.5*\s);
+        \foreach \row [count=\i] in {{1,3,2,1},{\mathbf{6},2,\mathbf{4},0},{3,\mathbf{5},1,\mathbf{8}},{2,1,7,3}}
+            \foreach \v [count=\j] in \row
+                \node[cell] at (\j*\s, -\i*\s) {$\v$};
+        \foreach \x/\y in {0.5/0.5, 2.5/0.5, 0.5/2.5, 2.5/2.5}
+            \draw[window] (\x*\s, -\y*\s) rectangle (\x*\s + 2*\s, -\y*\s - 2*\s);
+    \end{scope}
+
+    % Pooling operation
+    \draw[arrow] (5.1*\s, -2.5*\s) -- node[above, align=center, font=\small] {$2 \times 2$ max pool\\ stride 2} (8.4*\s, -2.5*\s);
+
+    % Output (2 x 2), vertically centred on the input
+    \begin{scope}[shift={(8.5*\s, -\s)}]
+        \fill[gray!5]  (0.5*\s, -0.5*\s) rectangle (1.5*\s, -1.5*\s);
+        \fill[gray!20] (1.5*\s, -0.5*\s) rectangle (2.5*\s, -1.5*\s);
+        \fill[gray!35] (0.5*\s, -1.5*\s) rectangle (1.5*\s, -2.5*\s);
+        \fill[gray!50] (1.5*\s, -1.5*\s) rectangle (2.5*\s, -2.5*\s);
+        \foreach \row [count=\i] in {{6,4},{5,8}}
+            \foreach \v [count=\j] in \row
+                \node[cell] at (\j*\s, -\i*\s) {$\mathbf{\v}$};
+        \draw[window] (0.5*\s, -0.5*\s) rectangle (2.5*\s, -2.5*\s);
+    \end{scope}
+
+    % Labels on a common baseline below the grids
+    \node[anchor=base] at (2.5*\s, -5.2*\s) {Input};
+    \node[anchor=base] at (10*\s, -5.2*\s) {Output};
+
+\end{tikzpicture}
+
+\end{document}

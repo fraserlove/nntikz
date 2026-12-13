@@ -1,0 +1,19 @@
+name: Problem with a diagram
+description: Report a mistake, rendering issue or compilation error in a diagram
+labels: [bug]
+body:
+  - type: input
+    id: diagram
+    attributes:
+      label: Diagram
+      description: Which file has the problem?
+      placeholder: e.g. tikz/recurrent/lstm.tex
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, and what should it be? For a compilation error, include the error message and your TeX distribution and version.
+    validations:
+      required: true
