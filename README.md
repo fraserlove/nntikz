@@ -4,39 +4,6 @@ A collection of TikZ diagrams for neural network and deep learning concepts. NNT
 
 Every diagram is a self-contained `standalone` document in [`tikz/`](tikz), grouped into folders by topic, with a pre-built PDF at the same path in [`pdf/`](pdf) and a PNG preview in [`assets/`](assets).
 
-### Usage
-
-There are three ways to use a diagram in your own LaTeX document.
-
-**1. Include the pre-built PDF.** The simplest option. Copy the PDF from [`pdf/`](pdf) (e.g. `pdf/transformer/transformer.pdf`) into your project and include it like any other figure:
-
-```latex
-\usepackage{graphicx}
-...
-\begin{figure}
-    \centering
-    \includegraphics[width=0.6\linewidth]{transformer.pdf}
-    \caption{The Transformer architecture.}
-\end{figure}
-```
-
-**2. Include the TikZ source with the `standalone` package.** The diagram is compiled as part of your document, so fonts always match and edits to the `.tex` file show up immediately. The `subpreambles` option loads the TikZ libraries and packages each diagram needs:
-
-```latex
-\usepackage[subpreambles=true]{standalone}
-\usepackage{tikz}
-...
-\begin{figure}
-    \centering
-    \includestandalone[width=0.6\linewidth]{tikz/transformer/transformer}
-    \caption{The Transformer architecture.}
-\end{figure}
-```
-
-**3. Copy the `tikzpicture` directly.** Paste everything between `\begin{tikzpicture}` and `\end{tikzpicture}` into your document, and copy the `\usepackage` and `\usetikzlibrary` lines from the top of the file into your preamble.
-
-### Gallery
-
 Click **TeX** for the source or **PDF** for a vector version ready to drop into a document.
 
 <table>
@@ -103,7 +70,38 @@ Click **TeX** for the source or **PDF** for a vector version ready to drop into 
   </tr>
 </table>
 
-### Building
+## Usage
+
+There are three ways to use a diagram in your own LaTeX document.
+
+**1. Include the pre-built PDF.** The simplest option. Copy the PDF from [`pdf/`](pdf) (e.g. `pdf/transformer/transformer.pdf`) into your project and include it like any other figure:
+
+```latex
+\usepackage{graphicx}
+...
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{transformer.pdf}
+    \caption{The Transformer architecture.}
+\end{figure}
+```
+
+**2. Include the TikZ source with the `standalone` package.** The diagram is compiled as part of your document, so fonts always match and edits to the `.tex` file show up immediately. The `subpreambles` option loads the TikZ libraries and packages each diagram needs:
+
+```latex
+\usepackage[subpreambles=true]{standalone}
+\usepackage{tikz}
+...
+\begin{figure}
+    \centering
+    \includestandalone[width=0.6\linewidth]{tikz/transformer/transformer}
+    \caption{The Transformer architecture.}
+\end{figure}
+```
+
+**3. Copy the `tikzpicture` directly.** Paste everything between `\begin{tikzpicture}` and `\end{tikzpicture}` into your document, and copy the `\usepackage` and `\usetikzlibrary` lines from the top of the file into your preamble.
+
+## Building
 
 Building requires a TeX distribution with TikZ, `pgfplots` and `standalone` (e.g. [TeX Live](https://tug.org/texlive/)), and `pdftoppm` from [Poppler](https://poppler.freedesktop.org/) for the PNG previews. If [OptiPNG](https://optipng.sourceforge.net/) is installed, it is used to shrink the previews.
 
@@ -117,14 +115,14 @@ make clean      # remove intermediate build files
 
 Builds are reproducible: rebuilding an unchanged diagram gives a byte-identical PDF.
 
-### Contributing
+## Contributing
 
 Contributions of all sizes are welcome: new diagrams, fixes to existing ones, and suggestions.
 
 - **Suggest a diagram** or **report a problem** (a wrong equation, an overlapping label, a diagram that fails to compile) by [opening an issue](https://github.com/fraserlove/nntikz/issues/new/choose).
 - **Add or fix a diagram** by opening a pull request, as described below.
 
-#### Adding a diagram
+### Adding a diagram
 
 1. Create `tikz/<category>/<name>.tex` in the folder that fits best (see [`tikz/`](tikz) for the categories), using lowercase with underscores (e.g. `tikz/feedforward/batch_norm.tex`). Add a new folder only if no existing category fits. The [template](#template) below is a good starting point.
 2. Build the PDF and PNG preview:
@@ -135,7 +133,7 @@ Contributions of all sizes are welcome: new diagrams, fixes to existing ones, an
 4. Add the diagram to the [gallery](#gallery) in this README, next to the other diagrams in its category. The gallery table is six columns wide: set each cell's `colspan` so that every row adds up to six (`2` for a third of the row, `3` for half).
 5. Run `make check` and commit the `.tex` source together with the generated `pdf/<category>/<name>.pdf` and `assets/<category>/<name>.png`.
 
-#### Style guide
+### Style guide
 
 Diagrams should look like they belong to the same collection, and should be easy for someone else to copy into their own document.
 
@@ -146,7 +144,7 @@ Diagrams should look like they belong to the same collection, and should be easy
 - **Notation.** Bold lower-case for vectors ($\mathbf{x}$), bold upper-case for matrices ($\mathbf{W}$), and a hat for predictions ($\hat{\mathbf{y}}$). Follow the notation of the original paper where there is one.
 - **Readable source.** Indent with four spaces, comment each logical part of the diagram, and prefer relative positioning (`positioning`, `calc`) to hard-coded coordinates where it keeps the code simple.
 
-#### Template
+### Template
 
 ```latex
 \documentclass{standalone}
@@ -194,7 +192,7 @@ Diagrams should look like they belong to the same collection, and should be easy
 \end{document}
 ```
 
-### Citation
+## Citation
 
 If you use NNTikZ in your research or project, cite simply as:
 
