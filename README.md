@@ -11,9 +11,7 @@ Every diagram is a self-contained `standalone` document in [`tikz/`](tikz), grou
 
 Click **TeX** for the source or **PDF** for a vector version ready to drop into a document.
 
-### Feedforward Networks
-
-Source in [`tikz/feedforward/`](tikz/feedforward).
+### [`tikz/feedforward/`](tikz/feedforward)
 
 <table>
   <tr>
@@ -27,9 +25,7 @@ Source in [`tikz/feedforward/`](tikz/feedforward).
   </tr>
 </table>
 
-### Convolutional Networks
-
-Source in [`tikz/convolutional/`](tikz/convolutional).
+### [`tikz/convolutional/`](tikz/convolutional)
 
 <table>
   <tr>
@@ -38,9 +34,7 @@ Source in [`tikz/convolutional/`](tikz/convolutional).
   </tr>
 </table>
 
-### Recurrent Networks
-
-Source in [`tikz/recurrent/`](tikz/recurrent).
+### [`tikz/recurrent/`](tikz/recurrent)
 
 <table>
   <tr>
@@ -54,9 +48,7 @@ Source in [`tikz/recurrent/`](tikz/recurrent).
   </tr>
 </table>
 
-### Sequence-to-Sequence and Attention
-
-Source in [`tikz/seq2seq/`](tikz/seq2seq).
+### [`tikz/seq2seq/`](tikz/seq2seq)
 
 <table>
   <tr>
@@ -68,9 +60,7 @@ Source in [`tikz/seq2seq/`](tikz/seq2seq).
   </tr>
 </table>
 
-### Transformers
-
-Source in [`tikz/transformer/`](tikz/transformer).
+### [`tikz/transformer/`](tikz/transformer)
 
 <table>
   <tr>
@@ -84,9 +74,7 @@ Source in [`tikz/transformer/`](tikz/transformer).
   </tr>
 </table>
 
-### Generative Models
-
-Source in [`tikz/generative/`](tikz/generative).
+### [`tikz/generative/`](tikz/generative)
 
 <table>
   <tr>
@@ -98,9 +86,7 @@ Source in [`tikz/generative/`](tikz/generative).
   </tr>
 </table>
 
-### Backpropagation
-
-Source in [`tikz/backprop/`](tikz/backprop).
+### [`tikz/backprop/`](tikz/backprop)
 
 <table>
   <tr>
