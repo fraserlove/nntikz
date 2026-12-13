@@ -147,7 +147,7 @@ make check      # check every diagram has a PDF, a PNG and a README entry
 make clean      # remove intermediate build files
 ```
 
-Builds are reproducible: rebuilding an unchanged diagram gives a byte-identical PDF. Every diagram is built from source by [GitHub Actions](.github/workflows/build.yml) on each pull request and push to `main`.
+Builds are reproducible: rebuilding an unchanged diagram gives a byte-identical PDF.
 
 ### Contributing
 
